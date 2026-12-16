@@ -1,67 +1,98 @@
-# TIKETIN_APP
+# TIKETIN APP
 
-TicketIn adalah aplikasi pemesanan tiket konser yang terdiri dari backend berbasis CodeIgniter 4 dan aplikasi mobile berbasis React Native dengan Expo.
+Aplikasi pemesanan tiket konser K-Pop berbasis web dan mobile. Proyek ini terdiri dari backend menggunakan CodeIgniter 4 dan aplikasi mobile menggunakan React Native dengan Expo.
 
-## Struktur Proyek
+## Teknologi yang Digunakan
 
-```text
-TIKETIN_APP/
-├── backend/    # Backend API dan website (CodeIgniter 4)
-├── mobile/     # Aplikasi mobile (React Native + Expo)
-└── README.md
-```
-
-## Teknologi
-
-**Backend**
+### Backend
 - PHP
 - CodeIgniter 4
 - MySQL
 - Composer
 
-**Mobile**
+### Mobile
 - React Native
 - Expo
 - TypeScript
-- Expo Router
+- Node.js dan npm
+
+## Struktur Proyek
+
+```text
+TIKETIN_APP/
+├── backend/             # Backend API CodeIgniter 4
+│   ├── app/
+│   ├── public/
+│   ├── tests/
+│   ├── writable/
+│   ├── env
+│   └── composer.json
+│
+├── mobile/              # Aplikasi mobile React Native
+│   ├── app/
+│   ├── assets/
+│   ├── src/
+│   ├── package.json
+│   └── .env.example
+│
+├── .gitignore
+└── README.md
+```
 
 ## Persyaratan
 
-Pastikan sudah menginstal:
-- PHP dan Composer
-- MySQL
-- Node.js dan npm
-- Git
-- Expo Go (untuk pengujian di perangkat Android/iOS)
+Pastikan perangkat sudah memiliki:
+- PHP dan ekstensi yang dibutuhkan CodeIgniter 4.
+- Composer.
+- MySQL atau XAMPP.
+- Node.js dan npm.
+- Expo Go pada perangkat Android/iOS (jika ingin menjalankan aplikasi melalui HP).
 
 ## 1. Clone Repository
 
+Clone repository ke komputer:
+
 ```bash
 git clone https://github.com/hannnz-02/TIKETIN_APP.git
+```
+
+Masuk ke direktori proyek:
+
+```bash
 cd TIKETIN_APP
 ```
 
 ## 2. Menjalankan Backend
 
-Masuk ke folder backend:
+### A. Masuk ke folder backend
 
 ```bash
 cd backend
 ```
 
-Instal dependency:
+### B. Install dependencies
 
 ```bash
 composer install
 ```
 
-Salin file konfigurasi:
+### C. Konfigurasi environment
+
+Salin file `env` menjadi `.env`.
+
+Windows PowerShell:
 
 ```powershell
 Copy-Item env .env
 ```
 
-Atur konfigurasi database di file `.env`:
+Linux/macOS:
+
+```bash
+cp env .env
+```
+
+Buka file `.env`, kemudian sesuaikan konfigurasi database:
 
 ```ini
 database.default.hostname = localhost
@@ -72,80 +103,155 @@ database.default.DBDriver = MySQLi
 database.default.port = 3306
 ```
 
-Buat database `ticketin_db` melalui MySQL/phpMyAdmin.
+Buat database dengan nama `ticketin_db` melalui phpMyAdmin atau MySQL.
 
-Atur juga konfigurasi akun admin pada `.env`:
+Tambahkan konfigurasi akun admin pada `.env`:
 
 ```ini
-TICKETIN_ADMIN_EMAIL =
-TICKETIN_ADMIN_PASSWORD =
-TICKETIN_ADMIN_PHONE =
+TICKETIN_ADMIN_EMAIL = admin@example.com
+TICKETIN_ADMIN_PASSWORD = password-admin
+TICKETIN_ADMIN_PHONE = 08xxxxxxxxxx
 ```
 
-Jalankan migration:
+Ganti nilai tersebut dengan kredensial admin yang ingin digunakan. Jangan membagikan atau mengunggah file `.env` ke repository.
+
+### D. Jalankan migration
+
+Pastikan MySQL sudah aktif, kemudian jalankan:
 
 ```bash
 php spark migrate
 ```
 
-Jalankan seeder sesuai kebutuhan dan urutan dependensinya, dimulai dari `RolesSeeder`, kemudian data kategori, tiket, event, dan admin.
+### E. Jalankan seeder
 
-Contoh:
+Jalankan seeder secara berurutan:
 
 ```bash
 php spark db:seed RolesSeeder
+php spark db:seed EventCategoriesSeeder
+php spark db:seed EventsSeeder
+php spark db:seed TicketCategoriesSeeder
+php spark db:seed AdminSeeder
 ```
 
-Jalankan backend:
+Pastikan konfigurasi `TICKETIN_ADMIN_EMAIL` dan `TICKETIN_ADMIN_PASSWORD` sudah diisi sebelum menjalankan `AdminSeeder`.
+
+Seeder data awal ini ditujukan untuk database baru yang masih kosong.
+
+### F. Jalankan backend
 
 ```bash
 php spark serve --host 0.0.0.0
 ```
 
-Backend berjalan pada port `8080`.
+Secara default, backend berjalan pada:
 
-## 3. Menjalankan Mobile
-
-Buka terminal baru dan masuk ke folder mobile:
-
-```bash
-cd mobile
+```text
+http://localhost:8080
 ```
 
-Instal dependency:
+Backend API dapat diakses melalui:
+
+```text
+http://localhost:8080/api/v1
+```
+
+Untuk menguji endpoint, misalnya:
+
+```text
+http://localhost:8080/api/v1/events
+```
+
+## 3. Menjalankan Aplikasi Mobile
+
+Buka terminal baru, kemudian masuk ke folder utama proyek:
+
+```bash
+cd TIKETIN_APP/mobile
+```
+
+### A. Install dependencies
 
 ```bash
 npm ci
 ```
 
-Salin konfigurasi:
+### B. Konfigurasi API URL
+
+Salin file `.env.example` menjadi `.env.local`.
+
+Windows PowerShell:
 
 ```powershell
 Copy-Item .env.example .env.local
 ```
 
-Atur alamat backend pada `.env.local`:
+Linux/macOS:
 
-```env
-EXPO_PUBLIC_API_URL=http://ALAMAT_IP_KOMPUTER:8080
+```bash
+cp .env.example .env.local
 ```
 
-Ganti `ALAMAT_IP_KOMPUTER` dengan IP lokal komputer yang menjalankan backend.
+Buka `.env.local`, kemudian sesuaikan alamat backend.
 
-Jalankan Expo:
+Contoh jika backend berjalan di komputer lokal:
+
+```env
+EXPO_PUBLIC_API_URL=http://192.168.1.6:8080
+```
+
+Ganti `192.168.1.6` dengan alamat IP lokal komputer yang menjalankan backend.
+
+**Catatan:**
+- Pastikan HP dan komputer terhubung ke jaringan Wi-Fi yang sama.
+- Gunakan alamat IP komputer, bukan `localhost`, jika aplikasi dijalankan melalui HP.
+- Pastikan backend sedang berjalan.
+- Jika backend sudah di-deploy, gunakan URL domain backend yang dapat diakses publik dan menggunakan HTTPS.
+
+### C. Jalankan aplikasi
 
 ```bash
 npx expo start
 ```
 
-Scan QR Code menggunakan Expo Go. Pastikan perangkat dan komputer terhubung ke jaringan Wi-Fi yang sama.
+Setelah Expo berjalan:
+- Scan QR code menggunakan Expo Go untuk menjalankan aplikasi di HP.
+- Tekan `a` untuk menjalankan melalui Android Emulator jika tersedia.
+- Tekan `w` untuk menjalankan versi web jika didukung.
 
-## Catatan Konfigurasi
+## 4. Alur Menjalankan Proyek
 
-- File `.env` dan `.env.local` tidak disertakan dalam repository.
+Untuk menjalankan aplikasi secara lokal, lakukan langkah berikut:
+
+1. Aktifkan MySQL melalui XAMPP.
+2. Jalankan backend dari folder `backend`.
+3. Pastikan konfigurasi API URL pada `mobile/.env.local` sudah sesuai.
+4. Jalankan aplikasi mobile dari folder `mobile`.
+5. Buka aplikasi melalui Expo Go atau emulator.
+
+## 5. Konfigurasi untuk Deployment
+
+Jika aplikasi akan dijalankan pada server atau VPS:
+
+- Siapkan server dengan PHP, Composer, dan MySQL.
+- Upload atau clone repository pada server.
+- Jalankan `composer install` pada folder backend.
+- Buat database dan sesuaikan konfigurasi `.env`.
+- Jalankan migration dan seeder pada database baru.
+- Konfigurasikan web server agar mengarah ke folder `backend/public`.
+- Jalankan atau konfigurasikan backend agar dapat diakses melalui domain.
+- Ubah `EXPO_PUBLIC_API_URL` pada konfigurasi mobile agar mengarah ke domain backend.
+- Gunakan HTTPS untuk koneksi API pada lingkungan production.
+
+Jangan menggunakan `localhost` atau IP lokal komputer sebagai alamat API untuk aplikasi yang akan digunakan dari luar jaringan lokal.
+
+## 6. Catatan Penting
+
+- File `.env` dan `.env.local` tidak disertakan dalam repository karena berisi konfigurasi lokal dan informasi sensitif.
+- File `vendor/` dan `node_modules/` tidak disertakan. Install dependencies menggunakan Composer dan npm setelah clone.
+- Sesuaikan konfigurasi database dan API URL dengan lingkungan masing-masing.
 - Jangan mengunggah password, API key, atau kredensial pribadi ke GitHub.
-- Untuk deployment, gunakan URL backend yang dapat diakses publik dan konfigurasi database production.
-- Jangan menggunakan `localhost` atau IP lokal komputer sebagai alamat API pada aplikasi yang sudah di-deploy.
 
 ## Repository
 
