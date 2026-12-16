@@ -1,7 +1,5 @@
 # TIKETIN_APP
 
-# TicketIn
-
 TicketIn adalah aplikasi pemesanan tiket konser yang terdiri dari backend berbasis CodeIgniter 4 dan aplikasi mobile berbasis React Native dengan Expo.
 
 ## Struktur Proyek
