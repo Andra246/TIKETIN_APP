@@ -1,0 +1,44 @@
+
+# ENVIRONMENT / SECRET
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# DEPENDENCIES
+**/vendor/
+**/node_modules/
+
+# CODEIGNITER 4
+/backend/writable/cache/*
+!/backend/writable/cache/index.html
+
+/backend/writable/logs/*
+!/backend/writable/logs/index.html
+
+/backend/writable/session/*
+!/backend/writable/session/index.html
+
+/backend/writable/debugbar/*
+!/backend/writable/debugbar/index.html
+
+/backend/writable/uploads/*
+!/backend/writable/uploads/index.html
+
+# EXPO / REACT NATIVE
+/mobile/.expo/
+/mobile/dist/
+/mobile/web-build/
+/mobile/android/
+/mobile/ios/
+
+# BUILD / TEMPORARY
+**/*.log
+**/*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+**/.idea/
+**/.vscode/
